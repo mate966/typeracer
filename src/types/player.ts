@@ -5,4 +5,5 @@ export interface Player {
     totalChars: number;
     wpm: number;
     accuracy: number;
+    userInput: string;
 }

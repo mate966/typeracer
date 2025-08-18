@@ -16,32 +16,37 @@ export const usePlayerStore = create<PlayerInputState>()(
 
         calculateStats: input => {
             const state = get();
-            if (!state.startTime) return;
+            const targetSentence = get().targetSentence || '';
 
-            const timeElapsed = (Date.now() - state.startTime) / 1000 / 60;
-            if (timeElapsed > 0) {
-                const words = input
-                    .trim()
-                    .split(/\s+/)
-                    .filter(word => word.length > 0).length;
-                const calculatedWpm = Math.round(words / timeElapsed);
-
-                let correctChars = 0;
-                const targetSentence = get().targetSentence || '';
-
-                for (let i = 0; i < Math.min(input.length, targetSentence.length); i++) {
-                    if (input[i] === targetSentence[i]) {
-                        correctChars++;
-                    }
+            let correctChars = 0;
+            for (let i = 0; i < Math.min(input.length, targetSentence.length); i++) {
+                if (input[i] === targetSentence[i]) {
+                    correctChars++;
                 }
-
-                const calculatedAccuracy = input.length > 0 ? correctChars / input.length : 1;
-
-                set({
-                    wpm: calculatedWpm,
-                    accuracy: Math.round(calculatedAccuracy * 100) / 100,
-                });
             }
+
+            const calculatedAccuracy = input.length > 0 ? correctChars / input.length : 1;
+
+            if (state.startTime) {
+                const timeElapsed = (Date.now() - state.startTime) / 1000 / 60;
+                if (timeElapsed > 0) {
+                    const words = input
+                        .trim()
+                        .split(/\s+/)
+                        .filter(word => word.length > 0).length;
+                    const calculatedWpm = Math.round(words / timeElapsed);
+
+                    set({
+                        wpm: calculatedWpm,
+                        accuracy: Math.round(calculatedAccuracy * 100) / 100,
+                    });
+                    return;
+                }
+            }
+
+            set({
+                accuracy: Math.round(calculatedAccuracy * 100) / 100,
+            });
         },
 
         resetStats: () => {

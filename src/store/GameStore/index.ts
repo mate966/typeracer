@@ -8,8 +8,11 @@ export interface GameState {
     sentence: string;
     isGameActive: boolean;
     timeLeft: number;
+    players: Player[];
 
     setIsGameActive: (isGameActive: boolean) => void;
+    addPlayer: (player: Player) => void;
+    updatePlayer: (id: string, updates: Partial<Player>) => void;
 
     startNewRound: () => void;
     endRound: () => void;
@@ -23,8 +26,36 @@ export const useGameStore = create<GameState>()(
             sentence: SAMPLE_SENTENCES[0],
             isGameActive: false,
             timeLeft: ROUND_DURATION,
+            players: [],
 
             setIsGameActive: isGameActive => set(() => ({ isGameActive })),
+
+            addPlayer: (player: Player) => {
+                const currentState = get();
+                const existingPlayerIndex = currentState.players.findIndex(p => p.id === player.id);
+
+                if (existingPlayerIndex >= 0) {
+                    const updatedPlayers = [...currentState.players];
+                    updatedPlayers[existingPlayerIndex] = {
+                        ...updatedPlayers[existingPlayerIndex],
+                        ...player,
+                    };
+                    set(() => ({ players: updatedPlayers }));
+                } else {
+                    set(() => ({ players: [...currentState.players, player] }));
+                }
+            },
+
+            updatePlayer: (id: string, updates: Partial<Player>) => {
+                const currentState = get();
+                const playerIndex = currentState.players.findIndex(p => p.id === id);
+
+                if (playerIndex >= 0) {
+                    const updatedPlayers = [...currentState.players];
+                    updatedPlayers[playerIndex] = { ...updatedPlayers[playerIndex], ...updates };
+                    set(() => ({ players: updatedPlayers }));
+                }
+            },
 
             startNewRound: () => {
                 const currentState = get();
@@ -90,11 +121,13 @@ export const useGameSelectors = () => {
     const sentence = useGameStore(state => state.sentence);
     const isGameActive = useGameStore(state => state.isGameActive);
     const timeLeft = useGameStore(state => state.timeLeft);
+    const players = useGameStore(state => state.players);
 
     return {
         sentence,
         isGameActive,
         timeLeft,
+        players,
     };
 };
 
@@ -103,11 +136,15 @@ export const useGameActions = () => {
     const startNewRound = useGameStore(state => state.startNewRound);
     const endRound = useGameStore(state => state.endRound);
     const updateTimer = useGameStore(state => state.updateTimer);
+    const addPlayer = useGameStore(state => state.addPlayer);
+    const updatePlayer = useGameStore(state => state.updatePlayer);
 
     return {
         setIsGameActive,
         startNewRound,
         endRound,
         updateTimer,
+        addPlayer,
+        updatePlayer,
     };
 };

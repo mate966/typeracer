@@ -8,17 +8,64 @@ import { usePlayerStore } from '../../../store/PlayerStore';
 import { analyzeSentence, getWordClassName } from '@/utils/sentenceUtils';
 import { gameAreaStyles } from './styles';
 
-const GameArea: React.FC = () => {
-    const { isGameActive, sentence, startNewRound, endRound, updateTimer, timeLeft } =
-        useGameStore();
+const GameArea: React.FC = React.memo(() => {
+    const {
+        isGameActive,
+        sentence,
+        startNewRound,
+        endRound,
+        updateTimer,
+        timeLeft,
+        addPlayer,
+        updatePlayer,
+    } = useGameStore();
     const { userInput, setUserInput, resetStats, startTyping, wpm, accuracy, setTargetSentence } =
         usePlayerStore();
+
+    const [currentPlayerId, setCurrentPlayerId] = React.useState<string>('');
 
     useEffect(() => {
         if (sentence) {
             setTargetSentence(sentence);
         }
     }, [sentence, setTargetSentence]);
+
+    useEffect(() => {
+        if (isGameActive && sentence) {
+            const newPlayerId = `Player-${Math.random().toString(36).substr(2, 9)}`;
+            setCurrentPlayerId(newPlayerId);
+
+            addPlayer({
+                id: newPlayerId,
+                name: `${newPlayerId}`,
+                progress: 0,
+                totalChars: sentence.length,
+                wpm: 0,
+                accuracy: 1,
+                userInput: '',
+            });
+        }
+    }, [isGameActive, sentence, addPlayer]);
+
+    useEffect(() => {
+        if (isGameActive && sentence && currentPlayerId) {
+            const progress = Math.round((userInput.length / sentence.length) * 100);
+            updatePlayer(currentPlayerId, {
+                progress,
+                wpm,
+                accuracy,
+                userInput,
+            });
+        }
+    }, [
+        isGameActive,
+        userInput.length,
+        sentence.length,
+        wpm,
+        accuracy,
+        updatePlayer,
+        currentPlayerId,
+    ]);
 
     useEffect(() => {
         const roundInterval = setInterval(() => {
@@ -104,6 +151,6 @@ const GameArea: React.FC = () => {
             )}
         </div>
     );
-};
+});
 
 export default GameArea;
