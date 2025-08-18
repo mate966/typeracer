@@ -10,11 +10,11 @@ const TypedText: React.FC<TypedTextProps> = ({ userInput, sentence, className = 
             const isCorrect = index < sentence.length && char === sentence[index];
             const isIncomplete = index >= sentence.length;
 
-            let charClass: keyof typeof typedTextStyles.char = 'default';
+            let charClass: string = typedTextStyles.default;
             if (isCorrect) {
-                charClass = 'correct';
+                charClass = typedTextStyles.correct;
             } else if (!isIncomplete) {
-                charClass = 'incorrect';
+                charClass = typedTextStyles.incorrect;
             }
 
             return (

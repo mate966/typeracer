@@ -1,8 +1,8 @@
 export const typedTextStyles = {
-    container: 'w-full min-h-6 p-2 bg-gray-100 rounded border',
-    char: {
-        default: 'text-gray-400',
-        correct: 'text-green-600 font-medium',
-        incorrect: 'text-red-600 font-medium',
-    },
+    container: 'font-mono text-lg leading-relaxed',
+    word: 'mr-2',
+    correct: 'text-green-600',
+    incorrect: 'text-red-600',
+    current: 'text-blue-600 underline',
+    default: 'text-gray-400',
 } as const;

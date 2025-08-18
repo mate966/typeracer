@@ -1,16 +1,19 @@
 import React from 'react';
 import { PlayerStatsProps } from './types';
+import { playerStatsStyles } from './styles';
 
 const PlayerStats: React.FC<PlayerStatsProps> = ({ wpm, accuracy }) => {
     return (
-        <div>
-            <div>
-                <span>WPM</span>
-                <span>{wpm}</span>
+        <div className={playerStatsStyles.container}>
+            <div className={playerStatsStyles.stat}>
+                <div className={playerStatsStyles.label}>WPM</div>
+                <div className={`${playerStatsStyles.value} ${playerStatsStyles.wpm}`}>{wpm}</div>
             </div>
-            <div>
-                <span>Accuracy</span>
-                <span>{Math.round(accuracy * 100)}%</span>
+            <div className={playerStatsStyles.stat}>
+                <div className={playerStatsStyles.label}>Accuracy</div>
+                <div className={`${playerStatsStyles.value} ${playerStatsStyles.accuracy}`}>
+                    {Math.round(accuracy * 100)}%
+                </div>
             </div>
         </div>
     );

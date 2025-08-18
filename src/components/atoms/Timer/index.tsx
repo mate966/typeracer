@@ -1,15 +1,17 @@
 import React from 'react';
 import { TimerProps } from './types';
+import { timerStyles } from './styles';
 
 const Timer: React.FC<TimerProps> = ({ timeLeft }) => {
-    const minutes = Math.floor(timeLeft / 60);
-    const seconds = timeLeft % 60;
-
-    const formatTime = (value: number) => value.toString().padStart(2, '0');
+    const getTimeClass = () => {
+        if (timeLeft <= 10) return timerStyles.danger;
+        if (timeLeft <= 30) return timerStyles.warning;
+        return timerStyles.normal;
+    };
 
     return (
-        <div>
-            {formatTime(minutes)}:{formatTime(seconds)}
+        <div className={timerStyles.container}>
+            <div className={`${timerStyles.time} ${getTimeClass()}`}>{timeLeft}s</div>
         </div>
     );
 };

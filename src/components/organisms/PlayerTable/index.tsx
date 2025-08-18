@@ -2,61 +2,56 @@ import React, { useMemo } from 'react';
 import TypedText from '../../molecules/TypedText';
 import { useGameStore } from '@/store/GameStore';
 import { PlayerTableProps } from './types';
+import { playerTableStyles } from './styles';
 
 const PlayerTable: React.FC<PlayerTableProps> = ({ players }) => {
     const { sentence } = useGameStore();
 
     const sortedPlayers = useMemo(() => {
-        if (!Array.isArray(players)) {
-            return [];
-        }
         return [...players].sort((a, b) => b.wpm - a.wpm);
     }, [players]);
 
     return (
-        <div>
-            <div>
-                <h3>Player Ranking</h3>
-                <p>Number of players: {Array.isArray(players) ? players.length : 0}</p>
+        <div className={playerTableStyles.container}>
+            <div className={playerTableStyles.header}>
+                <h2 className={playerTableStyles.title}>Players</h2>
             </div>
-
-            <div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Progress</th>
-                            <th>Player Name</th>
-                            <th>WPM</th>
-                            <th>Accuracy</th>
+            <table className={playerTableStyles.table}>
+                <thead className={playerTableStyles.tableHeader}>
+                    <tr>
+                        <th className={playerTableStyles.tableHeaderCell}>Player</th>
+                        <th className={playerTableStyles.tableHeaderCell}>WPM</th>
+                        <th className={playerTableStyles.tableHeaderCell}>Accuracy</th>
+                        <th className={playerTableStyles.tableHeaderCell}>Progress</th>
+                    </tr>
+                </thead>
+                <tbody className={playerTableStyles.tableBody}>
+                    {sortedPlayers.map(player => (
+                        <tr key={player.id} className={playerTableStyles.tableRow}>
+                            <td
+                                className={`${playerTableStyles.tableCell} ${playerTableStyles.playerName}`}
+                            >
+                                {player.name}
+                            </td>
+                            <td
+                                className={`${playerTableStyles.tableCell} ${playerTableStyles.wpm}`}
+                            >
+                                {player.wpm}
+                            </td>
+                            <td
+                                className={`${playerTableStyles.tableCell} ${playerTableStyles.accuracy}`}
+                            >
+                                {Math.round(player.accuracy * 100)}%
+                            </td>
+                            <td
+                                className={`${playerTableStyles.tableCell} ${playerTableStyles.progress}`}
+                            >
+                                <TypedText userInput={player.userInput} sentence={sentence} />
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        {sortedPlayers.map(player => {
-                            return (
-                                <tr key={player.id}>
-                                    <td>
-                                        <div>
-                                            <TypedText
-                                                userInput={player.userInput || ''}
-                                                sentence={sentence || ''}
-                                            />
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <div>
-                                            <span>{player.name}</span>
-                                        </div>
-                                    </td>
-                                    <td>{player.wpm}</td>
-                                    <td>{(player.accuracy * 100).toFixed(1)}%</td>
-                                </tr>
-                            );
-                        })}
-                    </tbody>
-                </table>
-            </div>
-
-            {Array.isArray(players) && players.length === 0 && <div>No players in the game</div>}
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
 };

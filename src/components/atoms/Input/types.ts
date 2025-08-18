@@ -3,4 +3,5 @@ export interface InputProps {
     onChange: (value: string) => void;
     placeholder?: string;
     disabled?: boolean;
+    variant?: 'default' | 'error' | 'success';
 }

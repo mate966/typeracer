@@ -113,20 +113,26 @@ const GameArea: React.FC = () => {
     const sentenceElement = useMemo(() => renderSentence(), [renderSentence]);
 
     return (
-        <div>
-            <div>
+        <div className={gameAreaStyles.container}>
+            <div className={gameAreaStyles.header}>
+                <h1 className={gameAreaStyles.title}>Type Racer</h1>
+                <p className={gameAreaStyles.subtitle}>Test your typing speed!</p>
+            </div>
+
+            <div className={gameAreaStyles.timerSection}>
                 <Timer timeLeft={timeLeft} />
             </div>
-            <div>
+
+            <div className={gameAreaStyles.statsSection}>
                 <PlayerStats wpm={wpm} accuracy={accuracy} />
             </div>
 
-            <div>
-                <div>Write this text:</div>
-                <div>{sentenceElement}</div>
+            <div className={gameAreaStyles.sentenceSection}>
+                <div className={gameAreaStyles.sentenceTitle}>Write this text:</div>
+                <div className={gameAreaStyles.sentenceText}>{sentenceElement}</div>
             </div>
 
-            <div>
+            <div className={gameAreaStyles.inputSection}>
                 <Input
                     value={userInput}
                     onChange={handleInputChange}
@@ -134,9 +140,12 @@ const GameArea: React.FC = () => {
                     disabled={!isGameActive}
                 />
             </div>
+
             {!isGameActive && (
-                <div>
-                    <Button onClick={handleStartNewRound}>Start New Round</Button>
+                <div className={gameAreaStyles.buttonSection}>
+                    <Button onClick={handleStartNewRound} variant="primary">
+                        Start New Round
+                    </Button>
                 </div>
             )}
         </div>
