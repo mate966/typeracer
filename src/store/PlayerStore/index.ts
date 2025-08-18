@@ -26,7 +26,21 @@ export const usePlayerStore = create<PlayerInputState>()(
                     .filter(word => word.length > 0).length;
                 const calculatedWpm = Math.round(words / timeElapsed);
 
-                set({ wpm: calculatedWpm });
+                let correctChars = 0;
+                const targetSentence = get().targetSentence || '';
+
+                for (let i = 0; i < Math.min(input.length, targetSentence.length); i++) {
+                    if (input[i] === targetSentence[i]) {
+                        correctChars++;
+                    }
+                }
+
+                const calculatedAccuracy = input.length > 0 ? correctChars / input.length : 1;
+
+                set({
+                    wpm: calculatedWpm,
+                    accuracy: Math.round(calculatedAccuracy * 100) / 100,
+                });
             }
         },
 
@@ -36,11 +50,16 @@ export const usePlayerStore = create<PlayerInputState>()(
                 wpm: 0,
                 accuracy: 1,
                 startTime: null,
+                targetSentence: '',
             });
         },
 
         startTyping: () => {
             set({ startTime: Date.now() });
+        },
+
+        setTargetSentence: (sentence: string) => {
+            set({ targetSentence: sentence });
         },
     }))
 );

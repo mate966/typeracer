@@ -7,6 +7,7 @@ import { Player } from '@/types/player';
 export interface GameState {
     sentence: string;
     isGameActive: boolean;
+    timeLeft: number;
 
     setIsGameActive: (isGameActive: boolean) => void;
 
@@ -21,6 +22,7 @@ export const useGameStore = create<GameState>()(
         (set, get) => ({
             sentence: SAMPLE_SENTENCES[0],
             isGameActive: false,
+            timeLeft: ROUND_DURATION,
 
             setIsGameActive: isGameActive => set(() => ({ isGameActive })),
 
@@ -53,15 +55,22 @@ export const useGameStore = create<GameState>()(
                 const currentState = get();
                 if (!currentState.isGameActive) return;
 
-                saveToStorage({
-                    ...currentState,
-                });
+                const newTimeLeft = currentState.timeLeft - 1;
+
+                if (newTimeLeft <= 0) {
+                    set(() => ({ isGameActive: false, timeLeft: 0 }));
+                    saveToStorage({ ...currentState, isGameActive: false, timeLeft: 0 });
+                } else {
+                    set(() => ({ timeLeft: newTimeLeft }));
+                    saveToStorage({ ...currentState, timeLeft: newTimeLeft });
+                }
             },
 
             resetGame: () => {
                 const newState = {
                     sentence: SAMPLE_SENTENCES[0],
                     isGameActive: false,
+                    timeLeft: ROUND_DURATION,
                 };
                 set(() => newState);
                 saveToStorage(newState);
@@ -80,10 +89,12 @@ if (typeof window !== 'undefined') {
 export const useGameSelectors = () => {
     const sentence = useGameStore(state => state.sentence);
     const isGameActive = useGameStore(state => state.isGameActive);
+    const timeLeft = useGameStore(state => state.timeLeft);
 
     return {
         sentence,
         isGameActive,
+        timeLeft,
     };
 };
 
