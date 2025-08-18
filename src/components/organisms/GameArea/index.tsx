@@ -3,12 +3,12 @@ import Timer from '@/components/atoms/Timer';
 import PlayerStats from '@/components/molecules/PlayerStats';
 import Input from '@/components/atoms/Input';
 import Button from '@/components/atoms/Button';
-import { useGameStore } from '../../../store/GameStore';
-import { usePlayerStore } from '../../../store/PlayerStore';
+import { useGameStore } from '@/store/GameStore';
+import { usePlayerStore } from '@/store/PlayerStore';
 import { analyzeSentence, getWordClassName } from '@/utils/sentenceUtils';
 import { gameAreaStyles } from './styles';
 
-const GameArea: React.FC = React.memo(() => {
+const GameArea: React.FC = () => {
     const {
         isGameActive,
         sentence,
@@ -48,24 +48,14 @@ const GameArea: React.FC = React.memo(() => {
     }, [isGameActive, sentence, addPlayer]);
 
     useEffect(() => {
-        if (isGameActive && sentence && currentPlayerId) {
-            const progress = Math.round((userInput.length / sentence.length) * 100);
+        if (isGameActive && userInput.length > 0) {
             updatePlayer(currentPlayerId, {
-                progress,
                 wpm,
                 accuracy,
                 userInput,
             });
         }
-    }, [
-        isGameActive,
-        userInput.length,
-        sentence.length,
-        wpm,
-        accuracy,
-        updatePlayer,
-        currentPlayerId,
-    ]);
+    }, [isGameActive, userInput, wpm, accuracy, updatePlayer, currentPlayerId]);
 
     useEffect(() => {
         const roundInterval = setInterval(() => {
@@ -151,6 +141,6 @@ const GameArea: React.FC = React.memo(() => {
             )}
         </div>
     );
-});
+};
 
 export default GameArea;

@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
 import TypedText from '../../molecules/TypedText';
 import { useGameStore } from '@/store/GameStore';
+import { PlayerTableProps } from './types';
 
-const PlayerTable: React.FC = React.memo(() => {
-    const { players, sentence } = useGameStore();
+const PlayerTable: React.FC<PlayerTableProps> = ({ players }) => {
+    const { sentence } = useGameStore();
 
     const sortedPlayers = useMemo(() => {
         if (!Array.isArray(players)) {
@@ -58,6 +59,6 @@ const PlayerTable: React.FC = React.memo(() => {
             {Array.isArray(players) && players.length === 0 && <div>No players in the game</div>}
         </div>
     );
-});
+};
 
 export default PlayerTable;

@@ -9,6 +9,7 @@ export default [
             'no-unused-vars': 'warn',
             'no-console': 'warn',
             'prefer-const': 'warn',
+            'react/display-name': 'off',
         },
     },
 ];

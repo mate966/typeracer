@@ -1,8 +1,11 @@
 import React from 'react';
 import GameArea from '@/components/organisms/GameArea';
 import PlayerTable from '@/components/organisms/PlayerTable';
+import { useGameStore } from '@/store/GameStore';
 
 const GameLayout: React.FC = () => {
+    const { players } = useGameStore();
+
     return (
         <div>
             <div>
@@ -11,7 +14,7 @@ const GameLayout: React.FC = () => {
                 </div>
 
                 <div>
-                    <PlayerTable />
+                    <PlayerTable players={players} />
                 </div>
             </div>
         </div>
