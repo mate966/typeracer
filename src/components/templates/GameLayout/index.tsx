@@ -1,6 +1,6 @@
 import React from 'react';
-import GameArea from '@/components/organisms/GameArea/GameArea';
-import PlayerTable from '@/components/organisms/PlayerTable/PlayerTable';
+import GameArea from '@/components/organisms/GameArea';
+import PlayerTable from '@/components/organisms/PlayerTable';
 
 const GameLayout: React.FC = () => {
     return (

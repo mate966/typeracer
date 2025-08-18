@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import GameLayout from '@/components/templates/GameLayout/GameLayout';
+import GameLayout from '@/components/templates/GameLayout';
 
 export default function Home() {
     return <GameLayout />;
